@@ -91,13 +91,15 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
 @media(prefers-reduced-motion:reduce){h1 span{animation:none}}
 .arch .btn{transition:background-color .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .arch .btn:hover,.arch .btn:active,.arch .btn:focus-visible{background:#e8c578;color:#19164a;border-color:#e8c578;box-shadow:0 0 0 5px #e8c57833;text-shadow:none;outline:0}
+@media(max-width:700px){.arch>.small:first-child{font-size:clamp(12px,3.6vw,14px);letter-spacing:.18em;max-width:15em;margin-inline:auto;text-wrap:balance}}
+#rsvp h2{font-family:'Cormorant Garamond',serif;font-style:normal;font-weight:700;font-size:clamp(22px,6vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav>
   <a class="logo" href="#home">Nicole Andrea ✦</a>
-  <div class="links"><a href="#details">The details</a><a href="#eighteens">The eighteens</a><a href="#rsvp">RSVP</a></div>
+  <div class="links"><a href="#details">The details</a><a href="#rsvp">RSVP</a></div>
 </nav>
 
 <header class="hero" id="home">
@@ -143,13 +145,6 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
   </div>
 </section>
 
-<section class="people" id="eighteens">
-  <p class="small">The people who make it special</p>
-  <h2>The Eighteens</h2>
-  <p>Honoring the people who have filled Nicole Andrea’s life with love, light, and treasured memories.<br>Choose a celebration to see its list; tap a spot to highlight it as a preview, not a reservation.</p>
-  <div class="grid" id="lists"></div>
-</section>
-
 <section>
   <div class="box">
     <p class="small">For the evening</p>
@@ -181,7 +176,7 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
       <label>Will you attend? *<select name="attending" required><option value="">Select your response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
       <label>Number attending *<select name="party" required><option value="">Select party size</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label class="wide">Message for Nicole Andrea (optional)<textarea name="message" rows="3" placeholder="Share a wish or a sweet note..."></textarea></label>
-      <div class="wide"><button value="wa">Send on WhatsApp</button><button value="em">Send by email</button> * Required fields<br>Your reply opens as a ready-to-send message to Sarah of U-Triumph Events. Press send to confirm.<p id="status" role="status"></p></div>
+      <div class="wide"><button value="sms">Send by text</button><button value="em">Send by email</button> * Required fields<br>Your reply opens as a ready-to-send message to Sarah of U-Triumph Events. Press send to confirm.<p id="status" role="status"></p></div>
     </form>
   </div>
 </section>
@@ -189,28 +184,6 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
 <footer><p class="serif" style="font-size:28px">Nicole Andrea</p><p class="small">A beautiful beginning at eighteen ✦</p><p class="serif">See you under the stars</p><p>Questions? Message Sarah at <a href="https://wa.me/639054429039">09054429039</a> or <a href="mailto:sarahyarte@utriumphevents.com">sarahyarte@utriumphevents.com</a></p></footer>
 
 <script>
-// Replace the empty arrays with up to 18 names each
-const LISTS = [
-  ["✿", "18 Roses", "Rose", []],
-  ["✧", "18 Candles", "Candle", []],
-  ["◇", "18 Treasures", "Treasure", []]
-];
-const lists = document.getElementById("lists");
-for (const [icon, title, word, names] of LISTS) {
-  const d = document.createElement("details");
-  d.innerHTML = `<summary><em>${icon}</em>${title}</summary><ol></ol>`;
-  for (let i = 0; i < 18; i++) {
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button";
-    b.textContent = names[i] || `${word} ${i + 1}`;
-    b.setAttribute("aria-pressed", "false");
-    b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
-    li.append(b);
-    d.lastChild.append(li);
-  }
-  lists.append(d);
-}
-
 document.getElementById("form").onsubmit = e => {
   e.preventDefault();
   const d = new FormData(e.target);
@@ -218,7 +191,7 @@ document.getElementById("form").onsubmit = e => {
   if (d.get("message")) body += `\nMessage: ${d.get("message")}`;
   const text = encodeURIComponent(body);
   if (e.submitter?.value === "em") location.href = "mailto:sarahyarte@utriumphevents.com?subject=" + encodeURIComponent("RSVP: Nicole’s Debut Ball") + "&body=" + text;
-  else window.open("https://wa.me/639054429039?text=" + text, "_blank", "noopener");
+  else location.href = "sms:+639054429039?&body=" + text;
 };
 </script>
 <script>
