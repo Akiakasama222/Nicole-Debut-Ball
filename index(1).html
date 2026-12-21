@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicole’s Debut Ball | January 23, 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c32;--panel:#19164a;--gold:#e8c578;--ink:#fbf6ea;--line:#e8c57866;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',serif;text-align:center}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px max(20px,calc(50% - 535px));background:var(--bg);border-bottom:1px solid var(--line)}
+.logo,h2,.serif{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic}
+.logo{font-size:22px}
+.links{display:flex;gap:24px;align-items:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.links a:last-child{border:1px solid var(--gold);color:var(--gold);padding:5px 16px}
+.hero{padding:58px 20px 70px;position:relative;background:radial-gradient(#fff9 1px,transparent 1.5px) 0 0/127px 139px,radial-gradient(#e8c57899 1.5px,transparent 2px) 60px 40px/307px 269px,radial-gradient(ellipse at 0 100%,#5b45a8,transparent 55%),radial-gradient(ellipse at 100% 0,#352478,transparent 40%),radial-gradient(ellipse at 100% 90%,#4d2873,transparent 55%),#141346}
+.arch{max-width:580px;margin:auto;border:1px solid var(--gold);border-radius:290px 290px 12px 12px/180px 180px 12px 12px;outline:1px solid var(--line);outline-offset:-9px;padding:65px 30px 56px;box-shadow:0 0 18px #e8c57833;position:relative}
+.arch::before,.arch::after{content:'✧';position:absolute;left:50%;transform:translate(-50%,-50%);top:0;color:var(--gold);font-size:42px;line-height:1;text-shadow:0 0 12px var(--gold)}
+.arch::after{content:'✦';top:100%;font-size:30px}
+.deco{position:absolute;color:var(--gold);text-shadow:0 0 12px var(--gold);font-size:28px}
+.small{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+h1{font:400 clamp(72px,19vw,128px)/.72 'Great Vibes',cursive;color:#f3d796;transform:rotate(-6deg);padding:45px 0 30px;text-shadow:2px 3px 4px #0008}
+h1 span{display:block}
+.sub{font-size:24px}
+.rule{color:var(--gold);margin:18px 0}
+.rule::before,.rule::after{content:'';display:inline-block;width:55px;border-top:1px solid var(--line);vertical-align:middle;margin:0 10px}
+.date{display:grid;grid-template-columns:90px auto 90px;justify-content:center;align-items:center;gap:12px;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.date i{font-style:normal;border-block:1px solid var(--line)}
+.date b{font:400 46px/1 'Cormorant Garamond',serif}
+.btn{display:inline-block;background:none;border:1px solid var(--gold);border-radius:40px;padding:10px 28px;margin-top:22px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+section{padding:70px 20px}
+h2{font-size:clamp(38px,7vw,60px);line-height:1.2;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));max-width:1044px;margin:34px auto 0;align-items:start}
+.details{gap:1px;background:var(--line);border:1px solid var(--line);align-items:stretch}
+.details div{background:var(--bg);padding:28px 16px}
+.details strong{display:block;font:400 21px 'Cormorant Garamond',serif}
+.people{background:linear-gradient(115deg,#24184f,#0d0e36 60%,#211850);border-block:1px solid var(--line)}
+.people .grid{gap:18px}
+details{border:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px;font:400 27px 'Cormorant Garamond',serif}
+summary::-webkit-details-marker{display:none}
+summary em{display:block;font-style:normal;color:var(--gold)}
+summary::after{content:' ⌄';color:var(--gold)}
+details[open] summary::after{content:' ⌃'}
+ol{padding:0 18px 18px 46px;text-align:left}
+li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #fff1;padding:6px}
+li button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+button,input,select,textarea{font:inherit;color:var(--ink);cursor:pointer}
+.box{max-width:800px;margin:auto;background:var(--panel);border:1px solid var(--line);outline:4px solid #ffffff08;outline-offset:-6px;padding:42px clamp(20px,6vw,65px)}
+.box p{max-width:58ch;margin:14px auto}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:left;margin-top:28px}
+label{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;background:#1b1a4c;border:1px solid var(--line);font-size:16px;text-transform:none;letter-spacing:0;font-weight:400;cursor:auto}
+.wide{grid-column:1/-1}
+.phone{display:flex;align-items:center;gap:8px;color:var(--ink)}
+form button{background:var(--gold);color:var(--bg);border:0;padding:12px 28px;font-weight:700;font-size:12px;letter-spacing:.1em;margin-right:14px}
+footer{border-top:1px solid var(--line);padding:24px}
+@media(max-width:700px){.deco{display:none}.arch{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#0a0b36;--gold:#e8b95a;--soft:#f7e0a0;--line:#e8b95a88}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.42}
+body{text-shadow:0 1px 8px #04041cf2}
+nav{background:#0a0b36e6}
+.logo,h2,footer .serif{font-family:'Great Vibes',cursive;font-style:normal;color:var(--soft)}
+.links,label,.small{font-size:15px}
+.hero,.people{background:none}
+.moon{display:none}
+.arch{max-width:520px;border-width:2px;outline:0;border-radius:260px 260px 14px 14px;box-shadow:0 0 0 7px #0a0b3699,0 0 0 8px #e8b95a8c,0 0 60px #e8b95a2e;background:radial-gradient(ellipse at 50% 30%,#422caa6b,#0e0c46ad 70%);backdrop-filter:blur(2px)}
+h1{font-size:clamp(3.4rem,15vw,5.6rem);line-height:1;transform:none;text-shadow:none;background:linear-gradient(172deg,#fff4c2,#f7d874 22%,#c8932f 46%,#fbe69a 68%,#b8821f 88%,#e9c466);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1.5px 0 #7a5410) drop-shadow(0 0 14px #e8b95a59);padding:20px 0}
+.details{background:none;border:0;gap:20px}
+.details div{background:none;border-left:2px solid var(--gold)}
+details,.box{background:#17114fc7;border:1.5px solid var(--gold);border-radius:14px;outline:0}
+.btn,form button,.alt{display:inline-block;border-radius:999px;border:1.5px solid var(--gold);padding:10px 26px;text-shadow:none;margin:8px 4px;font-size:17px;letter-spacing:0;text-transform:none}
+form button{background:var(--gold)}
+form button[value=em],.alt{background:none;color:var(--soft)}
+input,select,textarea{border-radius:8px;background:#232058}
+select option{background:#17114f}
+.count,.looks{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:18px 0}
+.count div{min-width:68px;border-block:1px solid var(--gold)}
+.count b{display:block;font-size:32px}
+.looks i{display:block;width:80px;height:80px;margin:auto;border-radius:50%;border:2px solid var(--gold)}
+h1{font-size:clamp(72px,19vw,128px);display:flex;flex-direction:column;line-height:.72;transform:rotate(-6deg);padding:45px 0 30px;background:none;color:inherit}
+h1 span{position:relative;padding:.4em .25em;margin:-.4em -.25em;background:linear-gradient(172deg,#fff4c2 15%,#f7d874 32%,#c8932f 48%,#fbe69a 62%,#b8821f 75%,#e9c466 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav>
+  <a class="logo" href="#home">Nicole Andrea ✦</a>
+  <div class="links"><a href="#details">The details</a><a href="#eighteens">The eighteens</a><a href="#rsvp">RSVP</a></div>
+</nav>
+
+<header class="hero" id="home">
+  <span class="deco" style="left:9%;top:11%" aria-hidden="true">✦</span>
+  <span class="deco moon" style="left:24%;top:5%;font-size:44px" data-moon aria-hidden="true">☾</span>
+  <span class="deco" style="right:10%;top:14%" aria-hidden="true">✧</span>
+  <span class="deco" style="left:10%;bottom:10%;font-size:36px" aria-hidden="true">✧</span>
+  <span class="deco" style="right:14%;bottom:6%;font-size:36px" aria-hidden="true">✦</span>
+  <div class="arch">
+    <p class="small">You are cordially invited to</p>
+    <h1><span>Nicole’s</span> <span>Debut</span> <span>Ball</span></h1>
+    <p class="serif sub">A celebration of eighteen years</p>
+    <div class="rule">✦</div>
+    <p class="small">January</p>
+    <div class="date"><i>Saturday</i><b>23</b><i>at 5:30 PM</i></div>
+    <p class="small">2027</p>
+    <p>Luxent Hotel,<br>51 Timog Ave, Diliman Quezon City</p>
+    <p>With grateful hearts and joyful anticipation, we invite you to celebrate this beautiful milestone with Nicole Andrea.</p>
+    <div class="count" role="timer" aria-label="Time until the ball">
+      <div><b id="d">--</b><span>days</span></div>
+      <div><b id="h">--</b><span>hours</span></div>
+      <div><b id="m">--</b><span>minutes</span></div>
+      <div><b id="s">--</b><span>seconds</span></div>
+    </div>
+    <a class="btn" href="#rsvp">✦ Kindly RSVP ✦</a>
+    <p>Reply by January 9, 2027</p>
+  </div>
+</header>
+
+<section id="details">
+  <p class="small">The celebration</p>
+  <h2>A night to remember</h2>
+  <p>The little details that make a lovely evening.</p>
+  <div class="grid details">
+    <div><p class="small">Date</p><strong>January 23 2027</strong></div>
+    <div><p class="small">Time</p><strong>5:30 PM</strong></div>
+    <div><p class="small">Venue</p><strong>Luxent Hotel</strong>51 Timog Ave, Diliman Quezon City</div>
+    <div><p class="small">Reply by</p><strong>January 9, 2027</strong></div>
+  </div>
+  <div >
+    <a class="alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Luxent+Hotel+51+Timog+Ave+Diliman+Quezon+City">Open in Maps</a>
+    <a class="alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nicole%27s+Debut+Ball&dates=20270123T173000/20270123T220000&ctz=Asia/Manila&location=Luxent+Hotel%2C+51+Timog+Ave%2C+Diliman%2C+Quezon+City&details=Celestial+Formal.+Please+avoid+purple.">Add to calendar</a>
+  </div>
+</section>
+
+<section class="people" id="eighteens">
+  <p class="small">The people who make it special</p>
+  <h2>The Eighteens</h2>
+  <p>Honoring the people who have filled Nicole Andrea’s life with love, light, and treasured memories.<br>Choose a celebration to see its list; tap a spot to highlight it as a preview, not a reservation.</p>
+  <div class="grid" id="lists"></div>
+</section>
+
+<section>
+  <div class="box">
+    <p class="small">For the evening</p>
+    <h2>Attire</h2>
+    <div class="rule">✦</div>
+    <p class="serif" style="color:var(--gold);font-size:22px">Dress to celebrate</p>
+    <p>Guests are kindly requested to adhere to the dress code and refrain from wearing casual attire, including shorts, sandals, slippers, T-shirts, ripped jeans, jorts, and similar clothing.</p>
+    <p>To complement the elegance of the occasion, guests are warmly encouraged to dress in accordance with the designated color palette.</p>
+    <p class="serif" style="color:var(--soft)">Celestial formal: gowns and elegant suits</p>
+    <div class="looks">
+    <div><i style="background:#14307f"></i>Midnight blue</div>
+    <div><i style="background:#0b0b0f"></i>Black</div>
+    <div><i style="background:#e8b520"></i>Gold</div>
+  </div>
+  <p class="note"><strong>Please avoid purple.</strong> It is reserved for Nicole, who will wear the most elaborate star-inspired look of the night.</p>
+    <p>For any questions or clarifications regarding the dress code, please feel free to reach out to us personally or via chat.</p>
+    <p>Thank you for your kind cooperation!</p>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="box">
+    <p class="small">We hope to see you there</p>
+    <h2>Kindly RSVP</h2>
+    <p>Your response will help us prepare for the celebration. We look forward to hearing from you.</p>
+    <form id="form">
+      <label>Your name *<input name="name" required placeholder="Your full name" autocomplete="name"></label>
+      <label>Contact no. *<span class="phone">+63<input name="contact" type="tel" required placeholder="917 123 4567" pattern="9[0-9 ]{9,11}" title="Mobile number starting with 9, without the leading 0"></span></label>
+      <label>Will you attend? *<select name="attending" required><option value="">Select your response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
+      <label>Number attending *<select name="party" required><option value="">Select party size</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="wide">Message for Nicole Andrea (optional)<textarea name="message" rows="3" placeholder="Share a wish or a sweet note..."></textarea></label>
+      <div class="wide"><button value="wa">Send on WhatsApp</button><button value="em">Send by email</button> * Required fields<br>Your reply opens as a ready-to-send message to Sarah of U-Triumph Events. Press send to confirm.<p id="status" role="status"></p></div>
+    </form>
+  </div>
+</section>
+
+<footer><p class="serif" style="font-size:28px">Nicole Andrea</p><p class="small">A beautiful beginning at eighteen ✦</p><p class="serif">See you under the stars</p><p>Questions? Message Sarah at <a href="https://wa.me/639054429039">09054429039</a> or <a href="mailto:sarahyarte@utriumphevents.com">sarahyarte@utriumphevents.com</a></p></footer>
+
+<script>
+// Replace the empty arrays with up to 18 names each
+const LISTS = [
+  ["✿", "18 Roses", "Rose", []],
+  ["✧", "18 Candles", "Candle", []],
+  ["◇", "18 Treasures", "Treasure", []]
+];
+const lists = document.getElementById("lists");
+for (const [icon, title, word, names] of LISTS) {
+  const d = document.createElement("details");
+  d.innerHTML = `<summary><em>${icon}</em>${title}</summary><ol></ol>`;
+  for (let i = 0; i < 18; i++) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button";
+    b.textContent = names[i] || `${word} ${i + 1}`;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    li.append(b);
+    d.lastChild.append(li);
+  }
+  lists.append(d);
+}
+
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  let body = `RSVP for Nicole’s Debut Ball (Jan 23, 2027)\nName: ${d.get("name")}\nContact No.: +63 ${d.get("contact")}\nReply: ${d.get("attending")}\nNumber attending: ${d.get("party")}`;
+  if (d.get("message")) body += `\nMessage: ${d.get("message")}`;
+  const text = encodeURIComponent(body);
+  if (e.submitter?.value === "em") location.href = "mailto:sarahyarte@utriumphevents.com?subject=" + encodeURIComponent("RSVP: Nicole’s Debut Ball") + "&body=" + text;
+  else window.open("https://wa.me/639054429039?text=" + text, "_blank", "noopener");
+};
+</script>
+<script>
+(function(){
+// countdown (Philippine time)
+  var target=new Date("2027-01-23T17:30:00+08:00").getTime();
+  var ids=["d","h","m","s"].map(function(i){return document.getElementById(i)});
+  function tick(){
+    var t=Math.max(0,target-Date.now()),
+        v=[Math.floor(t/864e5),Math.floor(t%864e5/36e5),Math.floor(t%36e5/6e4),Math.floor(t%6e4/1e3)];
+    ids.forEach(function(el,i){el.textContent=i?String(v[i]).padStart(2,"0"):v[i]});
+  }
+  tick();setInterval(tick,1000);
+
+  // magical starry night
+  var c=document.getElementById("sky"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var W,H,stars=[],sparks=[],dust=[],shoot=null,nextShoot=3000,sy=0;
+  var clouds=[[.15,.2,.55,"110,70,230"],[.85,.35,.6,"60,90,230"],[.3,.75,.6,"170,80,220"],[.8,.9,.55,"80,60,200"],[.55,.5,.45,"60,40,160"]];
+  var consts=[[[.1,.18],[.18,.26],[.28,.21],[.35,.32],[.27,.4]],[[.76,.5],[.84,.58],[.92,.54],[.87,.68]],[[.12,.74],[.22,.8],[.18,.9],[.31,.86]]];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function size(){
+    var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+    stars=[];sparks=[];dust=[];
+    for(var i=0,n=Math.round(W*H/5000);i<n;i++)stars.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.3,1.5),p:rnd(0,6.28),s:rnd(.5,2),z:rnd(.2,1)});
+    for(i=0;i<16;i++)sparks.push({x:rnd(0,W),y:rnd(0,H),r:rnd(7,16),p:rnd(0,6.28),s:rnd(.6,1.4),z:rnd(.3,1)});
+    for(i=0;i<34;i++)dust.push({x:rnd(0,W),y:rnd(0,H),r:rnd(1,2.6),p:rnd(0,6.28),v:rnd(.15,.5),z:rnd(.4,1)});
+  }
+  function glow(px,py,r,col,a){
+    var g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,"rgba("+col+","+a+")");g.addColorStop(1,"rgba("+col+",0)");
+    x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2);
+  }
+  function star4(px,py,r,a){
+    glow(px,py,r*3,"255,230,160",a*.35);
+    x.globalAlpha=a;x.fillStyle="#fff7d9";x.beginPath();x.moveTo(px,py-r);
+    x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);
+    x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill();x.globalAlpha=1;
+  }
+  function draw(t){
+    var k=still?0:t,i;
+    var g=x.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#080a30");g.addColorStop(.55,"#1b1160");g.addColorStop(1,"#2a1670");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";
+    // drifting nebula clouds
+    clouds.forEach(function(q,j){
+      var px=q[0]*W+Math.sin(k/9000+j)*60,py=q[1]*H-sy*.04*(j+1)+Math.cos(k/11000+j*2)*50;
+      glow(px,py,q[2]*Math.max(W,H)*.6,q[3],.22);
+    });
+    // aurora ribbons
+    for(var b=0;b<3;b++){
+      var base=H*(.2+.22*b)-sy*.06,gr=x.createLinearGradient(0,0,W,0);
+      gr.addColorStop(0,"rgba(120,80,255,0)");gr.addColorStop(.3,b%2?"rgba(255,140,220,.5)":"rgba(90,220,230,.45)");
+      gr.addColorStop(.7,"rgba(170,120,255,.5)");gr.addColorStop(1,"rgba(120,80,255,0)");
+      x.strokeStyle=gr;x.lineCap="round";
+      [[90,.05],[46,.07],[16,.09]].forEach(function(w){
+        x.lineWidth=w[0];x.globalAlpha=w[1];x.beginPath();
+        for(var px=-20;px<=W+20;px+=24){
+          var py=base+Math.sin(px/190+k/4200*(b+1)+b*2)*46+Math.sin(px/75+k/2600)*12;
+          px<=-20?x.moveTo(px,py):x.lineTo(px,py);
+        }
+        x.stroke();
+      });
+    }
+    x.globalAlpha=1;
+    // crescent moon
+    var mx=Math.min(110,W*.16),my=95-sy*.03;
+    glow(mx,my,130,"255,215,120",.28);
+    x.globalCompositeOperation="source-over";
+    x.fillStyle="#f9d77a";x.beginPath();x.arc(mx,my,34,0,6.28);x.fill();
+    x.globalCompositeOperation="destination-out";x.beginPath();x.arc(mx+15,my-8,30,0,6.28);x.fill();
+    x.globalCompositeOperation="lighter";
+    // tiny stars
+    stars.forEach(function(s){
+      var py=((s.y-sy*.08*s.z)%H+H)%H;
+      x.globalAlpha=still?.8:.45+.5*Math.sin(k/1000*s.s+s.p);
+      x.fillStyle="#fff3cf";x.beginPath();x.arc(s.x,py,s.r,0,6.28);x.fill();
+    });
+    x.globalAlpha=1;
+    // constellations
+    x.strokeStyle="rgba(243,216,145,.35)";x.lineWidth=1;
+    consts.forEach(function(cs,j){
+      x.beginPath();
+      cs.forEach(function(p,n){var px=p[0]*W,py=p[1]*H-sy*.05;n?x.lineTo(px,py):x.moveTo(px,py)});
+      x.stroke();
+      cs.forEach(function(p,n){star4(p[0]*W,p[1]*H-sy*.05,5+(n%2)*2,.7+.3*Math.sin(k/900+n+j))});
+    });
+    // sparkles
+    sparks.forEach(function(s){
+      var py=((s.y-sy*.1*s.z)%H+H)%H;
+      star4(s.x,py,s.r*(.7+.3*Math.sin(k/700*s.s+s.p)),.55+.4*Math.sin(k/900*s.s+s.p));
+    });
+    // golden fireflies
+    dust.forEach(function(d){
+      var px=d.x+Math.sin(k/2600*d.v+d.p)*30,py=((d.y-k*.012*d.v*d.z-sy*.15*d.z)%H+H)%H;
+      glow(px,py,d.r*7,"255,205,110",.55*(.6+.4*Math.sin(k/600+d.p)));
+    });
+    // shooting star
+    if(!still){
+      if(!shoot&&k>nextShoot)shoot={x:rnd(W*.3,W),y:rnd(0,H*.35),t:k};
+      if(shoot){
+        var u=(k-shoot.t)/1100,hx=shoot.x-u*W*.5,hy=shoot.y+u*H*.25;
+        var tg=x.createLinearGradient(hx,hy,hx+130,hy-65);tg.addColorStop(0,"rgba(255,245,210,.95)");tg.addColorStop(1,"rgba(255,245,210,0)");
+        x.strokeStyle=tg;x.lineWidth=2;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+130,hy-65);x.stroke();
+        glow(hx,hy,16,"255,240,200",.9);
+        if(u>1){shoot=null;nextShoot=k+rnd(4000,9000)}
+      }
+    }
+    x.globalCompositeOperation="source-over";x.globalAlpha=1;
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();
+  addEventListener("resize",function(){size();if(still)draw(0)});
+  addEventListener("scroll",function(){sy=scrollY;if(still)draw(0)},{passive:true});
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
