@@ -176,7 +176,7 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
       <label>Will you attend? *<select name="attending" required><option value="">Select your response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
       <label>Number attending *<select name="party" required><option value="">Select party size</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label class="wide">Message for Nicole Andrea (optional)<textarea name="message" rows="3" placeholder="Share a wish or a sweet note..."></textarea></label>
-      <div class="wide"><button value="sms">Send by text</button><button value="em">Send by email</button> * Required fields<br>Your reply opens as a ready-to-send message to Sarah of U-Triumph Events. Press send to confirm.<p id="status" role="status"></p></div>
+      <div class="wide"><button type="submit">Send to Email</button> * Required fields<p id="status" role="status"></p></div>
     </form>
   </div>
 </section>
@@ -184,14 +184,26 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
 <footer><p class="serif" style="font-size:28px">Nicole Andrea</p><p class="small">A beautiful beginning at eighteen ✦</p><p class="serif">See you under the stars</p><p>Questions? Message Sarah at <a href="https://wa.me/639054429039">09054429039</a> or <a href="mailto:sarahyarte@utriumphevents.com">sarahyarte@utriumphevents.com</a></p></footer>
 
 <script>
-document.getElementById("form").onsubmit = e => {
+// Paste your Google Apps Script web app link between the quotes
+const RSVP_URL = "PASTE_WEB_APP_URL_HERE";
+
+document.getElementById("form").onsubmit = async e => {
   e.preventDefault();
-  const d = new FormData(e.target);
-  let body = `RSVP for Nicole’s Debut Ball (Jan 23, 2027)\nName: ${d.get("name")}\nContact No.: +63 ${d.get("contact")}\nReply: ${d.get("attending")}\nNumber attending: ${d.get("party")}`;
-  if (d.get("message")) body += `\nMessage: ${d.get("message")}`;
-  const text = encodeURIComponent(body);
-  if (e.submitter?.value === "em") location.href = "mailto:sarahyarte@utriumphevents.com?subject=" + encodeURIComponent("RSVP: Nicole’s Debut Ball") + "&body=" + text;
-  else location.href = "sms:+639054429039?&body=" + text;
+  const form = e.target;
+  const button = form.querySelector("button");
+  const status = document.getElementById("status");
+  button.disabled = true;
+  status.textContent = "Sending your RSVP…";
+  try {
+    const res = await fetch(RSVP_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+    const data = await res.json();
+    if (!data.ok) throw new Error("Not saved");
+    status.textContent = "Thank you! Your RSVP has been sent.";
+    form.reset();
+  } catch (err) {
+    status.textContent = "We couldn’t confirm your RSVP. Please try again, or email sarahyarte@utriumphevents.com.";
+  }
+  button.disabled = false;
 };
 </script>
 <script>
@@ -297,6 +309,29 @@ document.getElementById("form").onsubmit = e => {
   requestAnimationFrame(draw);
 })();
 </script>
+<!-- Glowing Meteor
+The MIT License (MIT)
+
+Copyright (c) 2026 Marjo Sobrecaray (https://codepen.io/maaarj/pen/KWNLaO)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <div id="meteor" aria-hidden="true"></div>
 <template id="meteor-art"><div class="first">
 	<ul>
@@ -341,7 +376,9 @@ document.getElementById("form").onsubmit = e => {
 	<span class="cheeks"></span>
 </div>
 
-<style>
+<style>/** design not mine. credits to design from dribbble designer MBE.
+here is the link : https://dribbble.com/shots/3345821-Electron.
+Just wanted to animate this because i loved it when i saw it **/
 body {
   overflow: hidden;
 }
