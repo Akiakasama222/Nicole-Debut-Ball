@@ -195,7 +195,9 @@ document.getElementById("form").onsubmit = async e => {
   button.disabled = true;
   status.textContent = "Sending your RSVP…";
   try {
-    const res = await fetch(RSVP_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+    const body = new URLSearchParams(new FormData(form));
+	body.append("submitted", new Date().toLocaleString("sv-SE", { timeZone: "Asia/Manila" }).slice(0, 16));
+	const res = await fetch(RSVP_URL, { method: "POST", body });
     const data = await res.json();
     if (!res.ok || data.status !== "success") throw new Error("Not sent");
     status.textContent = "Thank you! Your RSVP has been sent.";
