@@ -184,8 +184,8 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
 <footer><p class="serif" style="font-size:28px">Nicole Andrea</p><p class="small">A beautiful beginning at eighteen ✦</p><p class="serif">See you under the stars</p><p>Questions? Message Sarah at <a href="https://wa.me/639054429039">09054429039</a> or <a href="mailto:sarahyarte@utriumphevents.com">sarahyarte@utriumphevents.com</a></p></footer>
 
 <script>
-// Paste your Google Apps Script web app link between the quotes
-const RSVP_URL = "https://script.google.com/macros/s/AKfycbzz2_OfZBCmwScCn0_VuTqCG0DifvpaLanXlj1YRzFGY62uCwfgSJhVZpAr9IqchQExkg/exec";
+// Paste your Zapier "Catch Hook" URL between the quotes
+const RSVP_URL = "https://hooks.zapier.com/hooks/catch/27457834/4itjdtj/";
 
 document.getElementById("form").onsubmit = async e => {
   e.preventDefault();
@@ -197,7 +197,7 @@ document.getElementById("form").onsubmit = async e => {
   try {
     const res = await fetch(RSVP_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
     const data = await res.json();
-    if (!data.ok) throw new Error("Not saved");
+    if (!res.ok || data.status !== "success") throw new Error("Not sent");
     status.textContent = "Thank you! Your RSVP has been sent.";
     form.reset();
   } catch (err) {
