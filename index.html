@@ -159,6 +159,7 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
     <div><i style="background:#0b0b0f"></i>Black</div>
     <div><i style="background:#e8b520"></i>Gold</div>
   </div>
+  <img src="attire.png" alt="Gowns and suits in blue, black and gold" style="width:100%">
   <p class="note"><strong>Please avoid purple.</strong> It is reserved for Nicole, who will wear the most elaborate star-inspired look of the night.</p>
     <p>For any questions or clarifications regarding the dress code, please feel free to reach out to us personally or via chat.</p>
     <p>Thank you for your kind cooperation!</p>
@@ -171,7 +172,9 @@ h1 span{background-image:linear-gradient(110deg,transparent 43%,#fffffff2 50%,tr
     <h2>Kindly RSVP</h2>
     <p>Your response will help us prepare for the celebration. We look forward to hearing from you.</p>
     <form id="form">
-      <label>Your name *<input name="name" required placeholder="Your full name" autocomplete="name"></label>
+      <label>First name *<input name="first_name" required placeholder="Your first name" autocomplete="given-name"></label>
+      <label>Last name *<input name="last_name" required placeholder="Your last name" autocomplete="family-name"></label>
+      <label>Email *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
       <label>Contact no. *<span class="phone">+63<input name="contact" type="tel" required placeholder="917 123 4567" pattern="9[0-9 ]{9,11}" title="Mobile number starting with 9, without the leading 0"></span></label>
       <label>Will you attend? *<select name="attending" required><option value="">Select your response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
       <label>Number attending *<select name="party" required><option value="">Select party size</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -196,6 +199,7 @@ document.getElementById("form").onsubmit = async e => {
   status.textContent = "Sending your RSVP…";
   try {
     const body = new URLSearchParams(new FormData(form));
+	body.append("name", body.get("first_name").trim() + " " + body.get("last_name").trim()); // full name for your existing Zap
 	body.append("submitted", new Date().toLocaleString("sv-SE", { timeZone: "Asia/Manila" }).slice(0, 16));
 	const res = await fetch(RSVP_URL, { method: "POST", body });
     const data = await res.json();
