@@ -116,8 +116,6 @@ input::placeholder,textarea::placeholder{color:#c9c6e0}
 .btn,form button,.alt{font-weight:700}
 form button,.arch .btn:hover,.arch .btn:focus-visible,li button[aria-pressed=true]{color:#04051c;text-shadow:none}
 nav{background:#04051cf2}
-#sky{opacity:1}
-:root{--bg:#060e1b}
 </style>
 </head>
 <body>
@@ -199,6 +197,7 @@ nav{background:#04051cf2}
     <form id="form">
       <label>First name *<input name="first_name" required placeholder="Your first name" autocomplete="given-name"></label>
       <label>Last name *<input name="last_name" required placeholder="Your last name" autocomplete="family-name"></label>
+      <!-- <label>Email *<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label> -->
       <label>Contact no. *<span class="phone">+63<input name="contact" type="tel" required placeholder="917 123 4567" pattern="9[0-9 ]{9,11}" title="Mobile number starting with 9, without the leading 0"></span></label>
       <label>Will you attend? *<select name="attending" required><option value="">Select your response</option><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
       <label>Number attending *<select name="party" required><option value="">Select party size</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -257,48 +256,186 @@ document.getElementById("form").onsubmit = async e => {
     });
   });
 
-  // orbiting star field
+  // magical starry night
   var c=document.getElementById("sky"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var W=0,H=0,hue=217,stars=[],maxStars=1400;
-  var sprite=document.createElement("canvas"),sx=sprite.getContext("2d");
-  sprite.width=sprite.height=100;
-  var g=sx.createRadialGradient(50,50,0,50,50,50);
-  g.addColorStop(.025,"#fff");g.addColorStop(.1,"hsl("+hue+",61%,33%)");g.addColorStop(.25,"hsl("+hue+",64%,6%)");g.addColorStop(1,"transparent");
-  sx.fillStyle=g;sx.beginPath();sx.arc(50,50,50,0,Math.PI*2);sx.fill();
-  function random(min,max){
-    if(max===undefined){max=min;min=0}
-    if(min>max){var t=max;max=min;min=t}
-    return Math.floor(Math.random()*(max-min+1))+min;
-  }
+  var W,H,stars=[],sparks=[],dust=[],shoot=null,nextShoot=3000,sy=0;
+  var clouds=[[.15,.2,.55,"110,70,230"],[.85,.35,.6,"60,90,230"],[.3,.75,.6,"170,80,220"],[.8,.9,.55,"80,60,200"],[.55,.5,.45,"60,40,160"]];
+  var consts=[[[.1,.18],[.18,.26],[.28,.21],[.35,.32],[.27,.4]],[[.76,.5],[.84,.58],[.92,.54],[.87,.68]],[[.12,.74],[.22,.8],[.18,.9],[.31,.86]]];
+  function rnd(a,b){return a+Math.random()*(b-a)}
   function size(){
-    var wider=innerWidth!==W;
-    W=c.width=innerWidth;H=c.height=innerHeight;
-    if(!wider)return; // phones resize while scrolling; keep the same stars
-    var max=Math.round(Math.SQRT2*Math.max(W,H))/2;
-    stars=[];
-    for(var i=0;i<maxStars;i++){
-      var o=random(max);
-      stars.push({o:o,r:random(60,o)/12,t:random(0,maxStars),v:random(o)/50000,a:random(2,10)/10});
-    }
+    var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+    stars=[];sparks=[];dust=[];
+    for(var i=0,n=Math.round(W*H/5000);i<n;i++)stars.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.3,1.5),p:rnd(0,6.28),s:rnd(.5,2),z:rnd(.2,1)});
+    for(i=0,n=Math.round(Math.max(30,W*H/16000));i<n;i++)sparks.push({x:rnd(0,W),y:rnd(0,H),r:i%9?rnd(3,10):rnd(13,22),p:rnd(0,6.28),s:rnd(.6,1.4),z:rnd(.3,1)});
+    for(i=0;i<34;i++)dust.push({x:rnd(0,W),y:rnd(0,H),r:rnd(1,2.6),p:rnd(0,6.28),v:rnd(.15,.5),z:rnd(.4,1)});
   }
-  function draw(){
-    x.globalCompositeOperation="source-over";x.globalAlpha=1;
-    x.fillStyle="hsl("+hue+",64%,6%)";x.fillRect(0,0,W,H);
+  function glow(px,py,r,col,a){
+    var g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,"rgba("+col+","+a+")");g.addColorStop(1,"rgba("+col+",0)");
+    x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2);
+  }
+  function star4(px,py,r,a){
+    glow(px,py,r*3,"255,230,160",a*.35);
+    x.globalAlpha=a;x.fillStyle="#fff7d9";x.beginPath();x.moveTo(px,py-r);
+    x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);
+    x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill();
+    if(r>10){x.globalAlpha=a*.6;x.fillRect(px-r*2.2,py-.6,r*4.4,1.2);x.fillRect(px-.6,py-r*2.2,1.2,r*4.4);}
+    x.globalAlpha=1;
+  }
+  function draw(t){
+    var k=still?0:t,i;
+    var g=x.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#080a30");g.addColorStop(.55,"#1b1160");g.addColorStop(1,"#2a1670");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
     x.globalCompositeOperation="lighter";
-    stars.forEach(function(s){
-      var tw=random(10);
-      if(tw===1&&s.a>0)s.a-=.05;else if(tw===2&&s.a<1)s.a+=.05;
-      x.globalAlpha=Math.max(0,Math.min(1,s.a));
-      x.drawImage(sprite,Math.sin(s.t)*s.o+W/2-s.r/2,Math.cos(s.t)*s.o+H/2-s.r/2,s.r,s.r);
-      s.t+=s.v;
+    // drifting nebula clouds
+    clouds.forEach(function(q,j){
+      var px=q[0]*W+Math.sin(k/9000+j)*60,py=q[1]*H-sy*.04*(j+1)+Math.cos(k/11000+j*2)*50;
+      glow(px,py,q[2]*Math.max(W,H)*.6,q[3],.22);
     });
+    // aurora ribbons
+    for(var b=0;b<3;b++){
+      var base=H*(.2+.22*b)-sy*.06,gr=x.createLinearGradient(0,0,W,0);
+      gr.addColorStop(0,"rgba(120,80,255,0)");gr.addColorStop(.3,b%2?"rgba(255,140,220,.5)":"rgba(90,220,230,.45)");
+      gr.addColorStop(.7,"rgba(170,120,255,.5)");gr.addColorStop(1,"rgba(120,80,255,0)");
+      x.strokeStyle=gr;x.lineCap="round";
+      [[90,.05],[46,.07],[16,.09]].forEach(function(w){
+        x.lineWidth=w[0];x.globalAlpha=w[1];x.beginPath();
+        for(var px=-20;px<=W+20;px+=24){
+          var py=base+Math.sin(px/190+k/4200*(b+1)+b*2)*46+Math.sin(px/75+k/2600)*12;
+          px<=-20?x.moveTo(px,py):x.lineTo(px,py);
+        }
+        x.stroke();
+      });
+    }
+    x.globalAlpha=1;
+    // crescent moon
+    var mx=Math.min(110,W*.16),my=95-sy*.03;
+    glow(mx,my,130,"255,215,120",.28);
+    x.globalCompositeOperation="source-over";
+    x.fillStyle="#f9d77a";x.beginPath();x.arc(mx,my,34,0,6.28);x.fill();
+    x.globalCompositeOperation="destination-out";x.beginPath();x.arc(mx+15,my-8,30,0,6.28);x.fill();
+    x.globalCompositeOperation="lighter";
+    // tiny stars
+    stars.forEach(function(s){
+      var py=((s.y-sy*.08*s.z)%H+H)%H;
+      x.globalAlpha=still?.8:.45+.5*Math.sin(k/1000*s.s+s.p);
+      x.fillStyle="#fff3cf";x.beginPath();x.arc(s.x,py,s.r,0,6.28);x.fill();
+    });
+    x.globalAlpha=1;
+    // constellations
+    x.strokeStyle="rgba(243,216,145,.35)";x.lineWidth=1;
+    consts.forEach(function(cs,j){
+      x.beginPath();
+      cs.forEach(function(p,n){var px=p[0]*W,py=p[1]*H-sy*.05;n?x.lineTo(px,py):x.moveTo(px,py)});
+      x.stroke();
+      cs.forEach(function(p,n){star4(p[0]*W,p[1]*H-sy*.05,5+(n%2)*2,.7+.3*Math.sin(k/900+n+j))});
+    });
+    // sparkles
+    sparks.forEach(function(s){
+      var py=((s.y-sy*.1*s.z)%H+H)%H;
+      star4(s.x,py,s.r*(.7+.3*Math.sin(k/700*s.s+s.p)),.55+.4*Math.sin(k/900*s.s+s.p));
+    });
+    // glitter swirl (top left) and star trail (top right)
+    for(i=0;i<260;i++){
+      var u=(i%130)/130,sp=((i*37)%29-14)*(1+u),gx=u*W*.55+sp*.4,gy=H*.24*(1-u)+Math.sin(u*7)*28+sp-sy*.05;
+      x.globalAlpha=(1-u*.7)*(.55+.45*Math.sin(k/500+i*2.3));
+      x.fillStyle=i%3?"#ffe3a1":"#d9b8ff";x.beginPath();x.arc(gx,gy,i%11?1:2.4,0,6.28);x.fill();
+    }
+    x.globalAlpha=1;
+    for(i=0;i<24;i++){
+      var v=i/23;
+      star4(W*(.62+.36*v)+Math.sin(v*9)*24,60+v*H*.34+Math.sin(v*6)*36-sy*.05,(i%5?3.5:8)*(.8+.3*Math.sin(k/600+i)),.9);
+    }
+    // golden fireflies
+    dust.forEach(function(d){
+      var px=d.x+Math.sin(k/2600*d.v+d.p)*30,py=((d.y-k*.012*d.v*d.z-sy*.15*d.z)%H+H)%H;
+      glow(px,py,d.r*7,"255,205,110",.55*(.6+.4*Math.sin(k/600+d.p)));
+    });
+    x.globalCompositeOperation="source-over";x.globalAlpha=1;
     if(!still)requestAnimationFrame(draw);
   }
   size();
-  addEventListener("resize",function(){size();if(still)draw()});
-  draw();
+  addEventListener("resize",function(){size();if(still)draw(0)});
+  addEventListener("scroll",function(){sy=scrollY;if(still)draw(0)},{passive:true});
+  requestAnimationFrame(draw);
 })();
 </script>
 
+
+<!-- flowing stardust -->
+<canvas id="flow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+<script>
+(()=>{
+const c=document.getElementById('flow'),x=c.getContext('2d'),R=Math.random;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,dust=[],stars=[];
+// ribbons: left-to-right waves [start height, end height, wave size, phase]
+const bands=[[.95,.55,.07,0],[.45,.12,.06,2.5]];
+const at=(b,u,t)=>(b[0]+(b[1]-b[0])*u+Math.sin(u*7+b[3]-t*.5)*b[2])*H;
+function size(){
+  const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  dust=Array.from({length:Math.min(520,W*.7|0)},(_,i)=>({b:i%2,u:R(),o:(R()+R()+R()-1.5)*55,s:R()*1.6+.4,p:R()*7,v:.008+R()*.018,col:R()<.6?'#ffd978':R()<.5?'#fff':'#c79bff'}));
+  stars=Array.from({length:14},(_,i)=>({b:i%2,u:(i+R())/14,o:(R()-.5)*90,s:i%5?5+R()*7:18+R()*8,p:R()*7,v:.006+R()*.008}));
+}
+function star(px,py,s){
+  const g=x.createRadialGradient(px,py,0,px,py,s);
+  g.addColorStop(0,'#fff');g.addColorStop(.2,'#ffd97888');g.addColorStop(1,'#ffd97800');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,s,0,7);x.fill();
+  x.fillStyle='#fff1bd';x.beginPath();x.moveTo(px,py-s*1.7);
+  x.quadraticCurveTo(px,py,px+s,py);x.quadraticCurveTo(px,py,px,py+s*1.7);
+  x.quadraticCurveTo(px,py,px-s,py);x.quadraticCurveTo(px,py,px,py-s*1.7);x.fill();
+}
+function draw(ms){
+  const t=ms/1000;x.clearRect(0,0,W,H);
+  // silky violet and gold strands
+  bands.forEach(b=>{for(let k=0;k<7;k++){
+    x.beginPath();
+    for(let i=0;i<=60;i++){const u=i/60,y=at(b,u,t)+(k-3)*13*Math.sin(u*5+b[3]+t*.3);i?x.lineTo(u*W,y):x.moveTo(0,y)}
+    x.strokeStyle=k==3?'#ffd97866':'#a87bff33';x.lineWidth=k%3?1:7;x.stroke();
+  }});
+  for(const d of dust){
+    const u=(d.u+t*d.v)%1;
+    x.globalAlpha=.25+.75*Math.abs(Math.sin(t*1.7+d.p));x.fillStyle=d.col;
+    x.beginPath();x.arc(u*W,at(bands[d.b],u,t)+d.o,d.s,0,7);x.fill();
+  }
+  for(const d of stars){
+    const u=(d.u+t*d.v)%1,k=.65+.35*Math.sin(t*2+d.p);
+    x.globalAlpha=k;star(u*W,at(bands[d.b],u,t)+d.o,d.s*k);
+  }
+  x.globalAlpha=1;
+  if(!still)requestAnimationFrame(draw);
+}
+size();addEventListener('resize',()=>{size();if(still)draw(0)});
+requestAnimationFrame(draw);
+})();
+</script>
+<!-- arched double gold border -->
+<style>
+.arch,.box{position:relative;isolation:isolate;border:0;outline:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
+.box{padding-top:75px;padding-bottom:55px}
+.frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 7px #ffc85a88)}
+</style>
+<script>
+document.querySelectorAll('.arch,.box').forEach((el,n)=>{
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','frame');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML=`<defs><linearGradient id="au${n}" x2="1" y2="1"><stop stop-color="#b8821f"/><stop offset=".3" stop-color="#fff0b8"/><stop offset=".65" stop-color="#d9a441"/><stop offset="1" stop-color="#ffe59a"/></linearGradient></defs><path fill="#090827ee" stroke="url(#au${n})" stroke-width="3"/><path fill="none" stroke="url(#au${n})" stroke-width="1"/>`;
+  el.prepend(svg);
+  new ResizeObserver(()=>{
+    const w=el.offsetWidth,h=el.offsetHeight;
+    if(!w)return;
+    const top=el.classList.contains('arch')?Math.min(w*.4,190):Math.min(w*.18,110);
+    svg.querySelectorAll(':scope>path').forEach((p,i)=>{
+      const d=i*8,l=d+14,r=w-l,c=26;
+      p.setAttribute('d',`M${l} ${top}C${l} ${top*.4} ${w*.27} ${d} ${w/2} ${d}C${w*.73} ${d} ${r} ${top*.4} ${r} ${top}Q${r} ${top+20} ${w-d} ${top+24}V${h-d-c}Q${w-d-c} ${h-d-c} ${w-d-c} ${h-d}H${d+c}Q${d+c} ${h-d-c} ${d} ${h-d-c}V${top+24}Q${l} ${top+20} ${l} ${top}Z`);
+    });
+  }).observe(el);
+});
+</script>
+<style>
+.arch{padding-top:92px}
+.arch>p.small:first-of-type{font-size:clamp(12px,3.4vw,14px);letter-spacing:.16em;max-width:210px;margin-inline:auto;text-wrap:balance}
+</style>
 </body>
 </html>
